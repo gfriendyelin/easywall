@@ -299,7 +299,7 @@ Three logging switches belong to no module and are set here as well:
 | `socket_path` | string | Path to the core Unix socket — must match `easywall.toml` |
 | `ssl_dir` | string | Directory where the auto-generated TLS cert/key are stored |
 | `data_dir` | string | The data directory, `/var/lib/easywall` by default. This process keeps its state in `web/` inside it: passkeys, the TOTP replay guard, the version cache, the installation identifier, the country table |
-| `language` | string | Fallback UI locale — any code `locales/` holds a catalogue for; `en`, `de` and `fr` ship. Only used when the browser asks for a language easywall does not have and no choice has been made in the interface |
+| `language` | string | Fallback UI locale — any code `locales/` holds a catalogue for; `en`, `de`, `fr` and `zh` ship. Only used when the browser asks for a language easywall does not have and no choice has been made in the interface |
 | `session_key` | string | Hex secret that signs the session cookie — `openssl rand -hex 32`, which is 64 characters. Optional: one is generated on first start and written back here if the key is missing, shorter than 32 characters, or still the shipped placeholder |
 | `username` | string | Login username — set via the first-run wizard |
 | `password` | string | Argon2id hash — set via the first-run wizard, do not edit by hand |
@@ -382,7 +382,7 @@ Highest priority first:
 
 The languages on offer are whatever `locales/*.json` contains, and each file names
 itself through its own `language_name` key. So `Deutsch` reads as `Deutsch` and
-`Français` as `Français`, whatever language the interface is currently in. A
+`Français` as `Français` and `简体中文` as `简体中文`, whatever language the interface is currently in. A
 language nobody has reviewed yet says so in the switch, and a coverage report
 says how much of it is there. Adding a locale file is all it takes for it to
 appear; see
